@@ -428,6 +428,7 @@ h1, h2, h3 { margin-top: 0; }
 .dimension-fields { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 9px; }
 .dimension-fields input { min-width: 0; }
 .resize-button { min-height: 43px; padding: 0 12px; white-space: nowrap; }
+.creator-size-preset { justify-self: start; margin-top: -9px; }
 .editor-mode-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .editor-mode-row .mode-switch { flex: 0 0 auto; }
 .creator-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -442,7 +443,7 @@ h1, h2, h3 { margin-top: 0; }
 .editor-preview-heading .eyebrow { margin-bottom: 4px; }
 .editor-preview-heading h2 { margin: 0; font-family: var(--font-serif); font-size: 21px; font-weight: 400; }
 .editor-grid-scroll { max-width: 100%; overflow: auto; padding: 3px 0 14px; }
-.editor-grid { display: grid; width: min(100%, 450px); grid-template-columns: repeat(var(--editor-cols, 5), minmax(20px, 1fr)); overflow: hidden; border: 1px solid var(--color-ink); background: var(--color-board); }
+.editor-grid { display: grid; width: max-content; min-width: 100%; grid-template-columns: repeat(var(--editor-cols, 5), minmax(20px, 1fr)); overflow: hidden; border: 1px solid var(--color-ink); background: var(--color-board); }
 .editor-cell { min-width: 20px; aspect-ratio: 1; padding: 0; border: 0; border-right: 1px solid var(--color-line-strong); border-bottom: 1px solid var(--color-line-strong); border-radius: 0; background: var(--color-board); }
 .editor-cell.is-filled { background: var(--color-ink); }
 .editor-cell:focus-visible { position: relative; z-index: 1; outline-offset: -3px; }

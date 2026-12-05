@@ -207,6 +207,7 @@ export function createWorkspaceViews(options) {
       if (size === 'small' && longestSide > 5) return false;
       if (size === 'medium' && (longestSide < 6 || longestSide > 10)) return false;
       if (size === 'large' && (longestSide < 11 || longestSide > 15)) return false;
+      if (size === 'xlarge' && (longestSide < 16 || longestSide > 50)) return false;
       if (theme === 'My creations' && !custom) return false;
       if (theme !== 'all' && theme !== 'My creations' && puzzle.theme !== theme) return false;
       if (progress === 'completed' && !state.completed[puzzle.id]) return false;

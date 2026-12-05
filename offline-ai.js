@@ -62,12 +62,19 @@ export function loadImageFile(file) {
   if (!file || !/^image\/(png|jpeg|webp)$/.test(file.type)) throw new Error('Choose a PNG, JPEG, or WebP image.');
   if (file.size > 8 * 1024 * 1024) throw new Error('Images must be 8 MB or smaller.');
   return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
+    const reader = new FileReader();
     const image = new Image();
-    image.onload = () => { URL.revokeObjectURL(url); if (image.width > 4096 || image.height > 4096) reject(new Error('Image dimensions are too large.')); else resolve(image); };
-    image.onerror = () => { URL.revokeObjectURL(url); reject(new Error('This image could not be decoded.')); };
-    image.src = url;
+    reader.onerror = () => reject(new Error('This image could not be read.'));
+    reader.onload = () => {
+      image.onload = () => {
+        if (image.width > 4096 || image.height > 4096) reject(new Error('Image dimensions are too large.'));
+        else resolve(image);
+      };
+      image.onerror = () => reject(new Error('This image could not be decoded.'));
+      image.src = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
   });
 }
 
-export function normalizeGridSize(value) { return clamp(Number(value) || 10, 5, 30); }
+export function normalizeGridSize(value) { return clamp(Number(value) || 10, 5, 50); }

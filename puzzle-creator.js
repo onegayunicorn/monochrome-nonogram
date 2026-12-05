@@ -59,7 +59,7 @@ export function createPuzzleCreator(options) {
   function applySize() {
     const width = Number($('creatorWidth').value);
     const height = Number($('creatorHeight').value);
-    if (!Number.isInteger(width) || !Number.isInteger(height) || width < 5 || width > 30 || height < 5 || height > 30) {
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width < 5 || width > 50 || height < 5 || height > 50) {
       setFeedback(t('creator.resizeReset'), 'error');
       return;
     }
@@ -98,6 +98,11 @@ export function createPuzzleCreator(options) {
   function bind() {
     $('creatorForm').addEventListener('submit', save);
     $('resizeEditorButton').addEventListener('click', applySize);
+    $('fiftyGridButton').addEventListener('click', () => {
+      $('creatorWidth').value = '50';
+      $('creatorHeight').value = '50';
+      applySize();
+    });
     $('drawModeButton').addEventListener('click', () => setMode('draw'));
     $('eraseModeButton').addEventListener('click', () => setMode('erase'));
     $('editorGrid').addEventListener('click', (event) => {
@@ -133,8 +138,8 @@ export function createPuzzleCreator(options) {
 
   function loadMatrix(nextMatrix) {
     if (!Array.isArray(nextMatrix) || !nextMatrix.length || !Array.isArray(nextMatrix[0])) return false;
-    const height = Math.max(5, Math.min(30, nextMatrix.length));
-    const width = Math.max(5, Math.min(30, nextMatrix[0].length));
+    const height = Math.max(5, Math.min(50, nextMatrix.length));
+    const width = Math.max(5, Math.min(50, nextMatrix[0].length));
     matrix = Array.from({ length: height }, (_, row) => Array.from({ length: width }, (_, column) => nextMatrix[row]?.[column] ? 1 : 0));
     $('creatorWidth').value = String(width);
     $('creatorHeight').value = String(height);
