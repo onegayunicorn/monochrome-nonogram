@@ -1,4 +1,5 @@
 const API_ROOT = 'https://api.github.com';
+const REQUEST_TIMEOUT_MS = 30000;
 const APP_FILES = [
   'index.html',
   'styles.css',
@@ -35,6 +36,8 @@ function makeError(message, status = 0) {
 async function githubRequest(path, options = {}) {
   if (!accessToken) throw makeError('Connect GitHub before continuing.');
   let response;
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
     response = await fetch(`${API_ROOT}${path}`, {
       method: options.method || 'GET',
@@ -46,9 +49,14 @@ async function githubRequest(path, options = {}) {
       },
       ...(options.body ? { body: JSON.stringify(options.body) } : {}),
       cache: 'no-store',
+      signal: controller.signal,
     });
-  } catch {
-    throw makeError('GitHub could not be reached. Check your connection and try again.');
+  } catch (error) {
+    throw makeError(error?.name === 'AbortError'
+      ? 'GitHub took too long to respond. Try again.'
+      : 'GitHub could not be reached. Check your connection and try again.');
+  } finally {
+    window.clearTimeout(timeout);
   }
 
   let payload = {};
@@ -120,6 +128,9 @@ async function readAppFiles() {
     }
     return { path, content };
   }));
+  if (files.length !== new Set(files.map((file) => file.path)).size) {
+    throw makeError('The deployment file list contains a duplicate path.');
+  }
   return files;
 }
 
@@ -156,7 +167,8 @@ export async function publishToPages(repository, onProgress = () => {}) {
   if (!accessToken) throw makeError('Connect GitHub before publishing.');
   if (!repository?.full_name) throw makeError('Choose a repository first.');
   const repoPath = repositoryPath(repository.full_name);
-  const branch = String(repository.default_branch || 'main');
+  const branch = String(repository.default_branch || 'main').trim();
+  if (!branch || branch.includes('\0')) throw makeError('The selected repository has an invalid default branch.');
 
   onProgress('preparing');
   const files = await readAppFiles();

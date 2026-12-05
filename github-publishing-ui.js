@@ -38,6 +38,8 @@ export function createGitHubPublishingUI(options) {
       select.append(option);
     }
     $('repositoryPanel').hidden = false;
+    $('pagesResult').hidden = true;
+    select.disabled = false;
     $('publishButton').disabled = true;
     if (!repositories.length) setStatus(t('publisher.emptyRepos'), 'error');
   }
@@ -59,6 +61,10 @@ export function createGitHubPublishingUI(options) {
       else showNotice(t('publisher.emptyRepos'), 'error');
     } catch (error) {
       tokenInput.value = '';
+      repositories = [];
+      $('githubAccountRow').hidden = true;
+      $('repositoryPanel').hidden = true;
+      $('publishButton').disabled = true;
       showNotice(`${t('publisher.connectError')} ${error?.message || ''}`.trim(), 'error');
     } finally {
       button.disabled = false;
@@ -71,6 +77,8 @@ export function createGitHubPublishingUI(options) {
     if (!selected) { setStatus(t('publisher.chooseFirst'), 'error'); return; }
     const button = $('publishButton');
     button.disabled = true;
+    $('repositorySelect').disabled = true;
+    $('githubDisconnectButton').disabled = true;
     $('pagesResult').hidden = true;
     try {
       const result = await publishToPages(selected, (step) => {
@@ -88,6 +96,8 @@ export function createGitHubPublishingUI(options) {
     } catch (error) {
       setStatus(`${t('publisher.publishError')} ${error?.message || ''}`.trim(), 'error');
     } finally {
+      $('repositorySelect').disabled = false;
+      $('githubDisconnectButton').disabled = false;
       button.disabled = !$('repositorySelect').value;
     }
   }
@@ -98,6 +108,9 @@ export function createGitHubPublishingUI(options) {
     $('githubAccountRow').hidden = true;
     $('repositoryPanel').hidden = true;
     $('githubToken').value = '';
+    $('pagesResult').hidden = true;
+    $('repositorySelect').disabled = false;
+    $('githubDisconnectButton').disabled = false;
     setStatus('', '');
     showNotice(t('publisher.disconnected'), 'success');
   }

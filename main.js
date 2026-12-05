@@ -11,7 +11,33 @@ import { createAdultContent } from './adult-content.js';
 
 const STORAGE_KEY = 'monochrome-nonogram-state-v4';
 const $ = (id) => document.getElementById(id);
-const t = (key, values) => window.miniappI18n?.t?.(key, values) ?? key;
+
+function catalogValue(key) {
+  return String(key).split('.').reduce((value, part) => value?.[part], fallbackCatalog);
+}
+
+function interpolate(value, values) {
+  return String(value).replace(/\{(\w+)\}/g, (match, name) => values?.[name] ?? match);
+}
+
+const t = (key, values) => {
+  const platformValue = window.miniappI18n?.t?.(key, values);
+  if (platformValue && platformValue !== key) return platformValue;
+  const localValue = catalogValue(key);
+  return localValue == null ? key : interpolate(localValue, values);
+};
+
+async function loadFallbackCatalog() {
+  if (window.miniappI18n?.t) return;
+  try {
+    const response = await fetch(new URL('./locales/en.json', import.meta.url), { cache: 'no-store' });
+    if (!response.ok) return;
+    const parsed = await response.json();
+    if (parsed && typeof parsed === 'object') fallbackCatalog = parsed;
+  } catch {
+    fallbackCatalog = {};
+  }
+}
 
 const SEED_PUZZLES = [
   { id: 'sprout', titleKey: 'puzzles.sproutTitle', descriptionKey: 'puzzles.sproutDescription', theme: 'Nature', difficulty: 'Beginner', matrix: [[0,0,1,0,0],[0,1,1,1,0],[1,1,1,1,1],[0,1,1,1,0],[0,0,1,0,0]], createdAt: '2026-01-01' },
@@ -29,6 +55,7 @@ const DEFAULT_STATE = {
 };
 
 let state = structuredClone(DEFAULT_STATE);
+let fallbackCatalog = {};
 let saveTimer = 0;
 let confirmAction = null;
 let views;
@@ -264,6 +291,7 @@ function bindImageCreator() {
 }
 
 async function init() {
+  await loadFallbackCatalog();
   applyTranslations();
   await loadState();
   const root = document.documentElement;
