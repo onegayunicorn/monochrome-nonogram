@@ -115,7 +115,7 @@ function setView(view) {
   document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('is-active', button.dataset.view === view));
   const nav = document.querySelector(`[data-view="${view}"]`);
   const label = nav?.querySelector('[data-i18n]');
-  $('pageLabel').textContent = label ? label.textContent : view;
+  $('pageLabel').textContent = view === 'publisher' ? t('publisher.title') : label ? label.textContent : view;
   if (view === 'overview') views.renderDashboard();
   if (view === 'library') views.renderLibrary();
   if (view === 'progress') views.renderProgress();
@@ -204,12 +204,15 @@ function renderAdultAccess() {
   if (!button) return;
   const active = adultContent.hasConsent();
   button.textContent = t(active ? 'adult.disable' : 'adult.enable');
-  button.onclick = active ? adultContent.disable : adultContent.requestAccess;
+  button.onclick = active ? () => {
+    adultContent.disable();
+    views.renderLibrary();
+    renderAdultAccess();
+  } : adultContent.requestAccess;
 }
 
 function bindExtraSettings() {
   const settings = state.settings;
-  $('adultAccessButton').addEventListener('click', () => {});
   $('backgroundEnabledSetting').addEventListener('change', (e) => background.update({ enabled: e.target.checked }));
   $('backgroundPaletteSetting').addEventListener('change', (e) => background.update({ palette: e.target.value }));
   $('backgroundSpeedSetting').addEventListener('input', (e) => background.update({ speed: Number(e.target.value) }));
@@ -223,6 +226,7 @@ function bindExtraSettings() {
   $('backgroundOpacitySetting').value = settings.background.opacity;
   $('screensaverEnabledSetting').checked = settings.screensaver.enabled;
   $('colorSetting').checked = settings.colorEnabled !== false;
+  settingsFeature.apply();
   renderAdultAccess();
 }
 
@@ -270,7 +274,7 @@ async function init() {
   gameplay = createGameplay({ t, getPuzzle, getProgress: (id) => state.progress[id], getSettings: () => state.settings, onProgress, onCompleted, navigate: setView, requestConfirm });
   creator = createPuzzleCreator({ t, getState: () => state, scheduleSave, renderLibrary: () => views?.renderLibrary(), showNotice, requestConfirm });
   settingsFeature = createSettingsFeature({ t, getState: () => state, scheduleSave, requestConfirm, showNotice, resetAll: async () => { state = structuredClone(DEFAULT_STATE); await window.miniappsAI?.storage?.removeItem?.(STORAGE_KEY); location.reload(); }, refreshGame: () => gameplay?.refresh() });
-  views = createWorkspaceViews({ t, getState: () => state, getPuzzles: allPuzzles, getPuzzle, puzzleTitle, puzzleDescription, themeLabel, difficultyLabel, gameplay, startPuzzle, setView, dateLabel, todayISO, currentStreak, completionRate, solvedCount, startedCount, formatTime });
+  views = createWorkspaceViews({ t, getState: () => state, getPuzzles: allPuzzles, getPuzzle, puzzleTitle, puzzleDescription, themeLabel, difficultyLabel, gameplay, startPuzzle, setView, dateLabel, todayISO, dailyPuzzle, currentStreak, completionRate, solvedCount, startedCount, formatTime });
   screensaver = createScreensaver({ getSettings: () => state.settings, onPause: () => gameplay?.pause(), onResume: () => { if (!$('view-play').hidden) gameplay?.show(); } });
   bindNavigation();
   bindConfirm();
