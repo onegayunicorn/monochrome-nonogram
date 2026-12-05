@@ -1,0 +1,18 @@
+{
+  "name": "Monochrome Nonogram",
+  "short_name": "Nonogram",
+  "description": "A quiet place to solve picture-logic puzzles.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f2",
+  "theme_color": "#171717",
+  "icons": [
+    {
+      "src": "app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

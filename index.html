@@ -1,0 +1,749 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><link rel="preload" href="_miniapp/i18n/manifest.json" as="fetch" type="application/json" crossorigin="anonymous">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="A quiet place to solve picture-logic puzzles.">
+  <title>Monochrome Nonogram</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <button id="sidebarScrim" class="sidebar-scrim" type="button" aria-label="Close navigation" data-i18n-aria-label="action.closeNavigation" hidden=""></button>
+    <aside id="sidebar" class="sidebar">
+      <a class="brand" href="#view-overview" aria-label="Monochrome Nonogram home">
+        <span class="brand-mark" aria-hidden="true">MN</span>
+        <span class="brand-name"><strong>MONOCHROME</strong><small>NONOGRAM</small></span>
+      </a>
+      <p class="nav-caption" data-i18n="nav.workspace">Player workspace</p>
+      <nav class="primary-nav" aria-label="Main navigation" data-i18n-aria-label="nav.mainNavigation">
+        <button class="nav-link is-active" type="button" data-view="overview"><span class="nav-index">01</span><span data-i18n="nav.overview">Overview</span></button>
+        <button class="nav-link" type="button" data-view="play"><span class="nav-index">02</span><span data-i18n="nav.play">Play</span></button>
+        <button class="nav-link" type="button" data-view="library"><span class="nav-index">03</span><span data-i18n="nav.library">Puzzle library</span></button>
+        <button class="nav-link" type="button" data-view="create"><span class="nav-index">04</span><span data-i18n="nav.create">Puzzle creator</span></button>
+        <button class="nav-link" type="button" data-view="progress"><span class="nav-index">05</span><span data-i18n="nav.progress">Progress</span></button>
+        <button class="nav-link" type="button" data-view="settings"><span class="nav-index">06</span><span data-i18n="nav.settings">Settings</span></button>
+      </nav>
+      <div class="sidebar-lower">
+        <button id="publishShortcut" class="publish-shortcut" type="button">
+          <span class="shortcut-mark" aria-hidden="true">↗</span>
+          <span><strong data-i18n="publisher.shortcutTitle">Publish to Pages</strong><small data-i18n="publisher.shortcutBody">Deploy this app to GitHub</small></span>
+        </button>
+        <a class="profile-link" href="https://github.com/onegayunicorn" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="profile.openGithub" aria-label="Open the onegayunicorn GitHub profile">
+          <span class="avatar-wrap">
+            <img id="profileAvatar" class="profile-avatar" alt="" hidden="">
+            <span id="profileFallback" class="profile-fallback" aria-hidden="true">O</span>
+          </span>
+          <span class="profile-copy"><strong id="profileName">onegayunicorn</strong><small data-i18n="profile.githubProfile">GitHub profile</small></span>
+          <span class="external-mark" aria-hidden="true">↗</span>
+        </a>
+        <p class="sidebar-note" data-i18n="app.sidebarNote">Made for quiet moments.</p>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button id="mobileMenu" class="mobile-menu" type="button" aria-label="Open navigation" data-i18n-aria-label="action.openNavigation">
+          <span class="menu-lines" aria-hidden="true"><i></i><i></i></span><span data-i18n="action.menu">Menu</span>
+        </button>
+        <div class="breadcrumb"><span data-i18n="nav.workspace">Player workspace</span><span class="breadcrumb-divider">/</span><strong id="pageLabel">Overview</strong></div>
+        <div class="topbar-actions">
+          <span id="saveStatus" class="save-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="status.saved">Saved</span></span>
+          <button id="themeToggle" class="quiet-button" type="button" data-i18n="settings.theme">Theme</button>
+          <button id="topPublish" class="top-publish" type="button" data-i18n="publisher.publish">Publish</button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="appNotice" class="app-notice" role="status" aria-live="polite" hidden=""></div>
+
+        <section id="view-overview" class="view-panel">
+          <div class="welcome-hero">
+            <div class="hero-copy">
+              <p class="eyebrow" data-i18n="app.eyebrow">A LITTLE LOGIC, A CLEARER MIND</p>
+              <h1><span data-i18n="app.headline">Find the picture,
+one square at a time.</span></h1>
+              <p class="hero-description" data-i18n="app.intro">A quiet corner for picture-logic puzzles. Take your time, follow the clues, and let the image emerge.</p>
+              <div class="hero-actions">
+                <button id="quickPlayButton" class="button button-dark" type="button"><span data-i18n="action.quickPlay">Start a puzzle</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+                <button id="browseButton" class="text-button" type="button" data-i18n="action.browsePuzzles">Browse the library</button>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="hero-art-top"><span>NO. 001</span><span>PICTURE LOGIC</span></div>
+              <div class="pixel-art">
+                <i></i><i></i><i class="on"></i><i></i><i></i>
+                <i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+                <i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+                <i></i><i></i><i class="on"></i><i></i><i></i>
+              </div>
+              <p data-i18n="app.heroArtCaption">A picture in the making</p>
+            </div>
+          </div>
+
+          <div class="section-heading overview-heading">
+            <div><p class="eyebrow" data-i18n="dashboard.yourDesk">YOUR DESK</p><h2 data-i18n="dashboard.welcomeBack">Welcome back</h2></div>
+            <span class="date-note" id="todayLabel"></span>
+          </div>
+          <div class="dashboard-feature-grid">
+            <article class="feature-card resume-card">
+              <div class="card-topline"><span class="eyebrow" data-i18n="dashboard.continueLabel">PICK UP WHERE YOU LEFT OFF</span><span class="card-number">01</span></div>
+              <h3 id="resumeTitle">Sprout</h3>
+              <p id="resumeMeta" class="muted-copy"></p>
+              <div class="resume-progress"><span class="progress-track"><i id="resumeProgressBar"></i></span><span id="resumeProgressText" class="mono-copy">0%</span></div>
+              <button id="resumeButton" class="button button-outline" type="button"><span id="resumeButtonLabel">Continue puzzle</span><span aria-hidden="true">→</span></button>
+            </article>
+            <article class="feature-card daily-card">
+              <div class="card-topline"><span class="eyebrow" data-i18n="dashboard.dailyLabel">TODAY'S CHALLENGE</span><span class="daily-stamp" aria-hidden="true">D</span></div>
+              <p class="daily-date" id="dailyDate"></p>
+              <h3 id="dailyTitle">A fresh puzzle</h3>
+              <p id="dailyMeta" class="muted-copy"></p>
+              <button id="dailyButton" class="button button-dark" type="button"><span data-i18n="action.takeChallenge">Take today's challenge</span><span aria-hidden="true">↗</span></button>
+            </article>
+          </div>
+
+          <div class="section-heading compact-heading">
+            <div><p class="eyebrow" data-i18n="dashboard.smallWins">SMALL WINS</p><h2 data-i18n="dashboard.yourProgress">Your progress</h2></div>
+            <button class="text-button" type="button" data-view-link="progress" data-i18n="action.viewAllProgress">View all progress</button>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card"><span class="stat-label" data-i18n="stats.puzzlesSolved">Puzzles solved</span><strong id="statSolved">0</strong><span class="stat-foot" data-i18n="stats.solvedFoot">Pictures revealed</span></article>
+            <article class="stat-card"><span class="stat-label" data-i18n="stats.puzzlesStarted">Puzzles started</span><strong id="statStarted">0</strong><span class="stat-foot" data-i18n="stats.startedFoot">Your puzzle sessions</span></article>
+            <article class="stat-card"><span class="stat-label" data-i18n="stats.currentStreak">Daily streak</span><strong><span id="statStreak">0</span><span class="stat-unit" data-i18n="stats.days">days</span></strong><span class="stat-foot" data-i18n="stats.streakFoot">One day at a time</span></article>
+            <article class="stat-card"><span class="stat-label" data-i18n="stats.completionRate">Completion rate</span><strong id="statCompletion">0%</strong><span class="stat-foot" data-i18n="stats.completionFoot">Of puzzles you've started</span></article>
+          </div>
+
+          <div class="section-heading compact-heading">
+            <div><p class="eyebrow" data-i18n="dashboard.followAThread">FOLLOW A THREAD</p><h2 data-i18n="dashboard.exploreByTheme">Explore by theme</h2></div>
+            <button class="text-button" type="button" data-view-link="library" data-i18n="action.allPuzzles">All puzzles</button>
+          </div>
+          <div id="collectionGrid" class="collection-grid"></div>
+          <div class="section-heading compact-heading activity-heading">
+            <div><p class="eyebrow" data-i18n="dashboard.lately">LATELY</p><h2 data-i18n="dashboard.recentActivity">Recent activity</h2></div>
+          </div>
+          <div id="activityList" class="activity-list"></div>
+          <p id="activityEmpty" class="empty-note" data-i18n="dashboard.noActivity" hidden="">No completed puzzles yet. Your first picture is waiting.</p>
+        </section>
+
+        <section id="view-play" class="view-panel" hidden="">
+          <div class="page-heading">
+            <div><p class="eyebrow" data-i18n="game.eyebrow">THE PUZZLE ROOM</p><h1 id="gameTitle">Choose a puzzle</h1><p id="gameMeta" class="page-subtitle">Choose a picture-logic puzzle to begin.</p></div>
+            <button id="gameBackButton" class="button button-outline" type="button" data-i18n="action.backToLibrary">Back to library</button>
+          </div>
+          <div id="gameEmpty" class="empty-panel" hidden=""><p class="eyebrow" data-i18n="game.nothingOpen">NOTHING OPEN</p><h2 data-i18n="game.choosePuzzleTitle">Choose a puzzle to begin.</h2><p data-i18n="game.choosePuzzleBody">Your board and clues will appear here when you start.</p><button id="gameEmptyBrowse" class="button button-dark" type="button" data-i18n="action.browsePuzzles">Browse the library</button></div>
+          <div id="gameCard" class="game-card" hidden="">
+            <div class="game-card-heading">
+              <div><p class="eyebrow" data-i18n="game.solveAtYourPace">SOLVE AT YOUR PACE</p><p id="gamePuzzleMeta" class="muted-copy"></p></div>
+              <div class="timer-wrap"><span class="timer-label" data-i18n="game.time">TIME</span><strong id="gameTimer">00:00</strong></div>
+            </div>
+            <div class="game-toolbar">
+              <div class="mode-switch" role="group" aria-label="Cell marking mode" data-i18n-aria-label="game.markingMode">
+                <button id="fillModeButton" class="mode-button is-active" type="button" aria-pressed="true" data-i18n="game.fill">Fill</button>
+                <button id="markModeButton" class="mode-button" type="button" aria-pressed="false" data-i18n="game.markEmpty">Mark empty</button>
+              </div>
+              <div class="toolbar-actions">
+                <button id="undoButton" class="tool-button" type="button" data-i18n="game.undo">Undo</button>
+                <button id="redoButton" class="tool-button" type="button" data-i18n="game.redo">Redo</button>
+                <button id="checkButton" class="tool-button" type="button" data-i18n="game.check">Check</button>
+                <button id="resetButton" class="tool-button" type="button" data-i18n="game.reset">Reset</button>
+              </div>
+            </div>
+            <p class="keyboard-hint" data-i18n="game.keyboardHint">Keyboard: arrows to move · Space to fill · X to mark empty</p>
+            <div class="board-scroll">
+              <div class="puzzle-board-layout">
+                <div class="clue-corner" aria-hidden="true"></div>
+                <div id="columnClues" class="column-clues" aria-label="Column clues" data-i18n-aria-label="game.columnClues"></div>
+                <div id="rowClues" class="row-clues" aria-label="Row clues" data-i18n-aria-label="game.rowClues"></div>
+                <div id="boardGrid" class="nonogram-grid" role="grid" aria-label="Nonogram puzzle board" data-i18n-aria-label="game.board"></div>
+              </div>
+            </div>
+            <p id="gameFeedback" class="game-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section id="view-library" class="view-panel" hidden="">
+          <div class="page-heading">
+            <div><p class="eyebrow" data-i18n="library.eyebrow">THE PUZZLE SHELF</p><h1 data-i18n="library.title">Find your next picture.</h1><p class="page-subtitle" data-i18n="library.subtitle">Choose a theme, find a comfortable level, and settle in.</p></div>
+            <button class="button button-dark" type="button" data-view-link="create"><span data-i18n="action.makePuzzle">Make a puzzle</span><span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="library-filters">
+            <label class="search-field"><span class="sr-only" data-i18n="library.searchLabel">Search puzzles</span><span class="search-mark" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search by name or theme" data-i18n-placeholder="library.searchPlaceholder"></label>
+            <label><span class="sr-only" data-i18n="library.difficultyLabel">Difficulty</span><select id="difficultyFilter" aria-label="Difficulty" data-i18n-aria-label="library.difficultyLabel"><option value="all" data-i18n="library.anyDifficulty">Any difficulty</option><option value="Beginner" data-i18n="difficulty.beginner">Beginner</option><option value="Easy" data-i18n="difficulty.easy">Easy</option><option value="Intermediate" data-i18n="difficulty.intermediate">Intermediate</option><option value="Advanced" data-i18n="difficulty.advanced">Advanced</option><option value="Expert" data-i18n="difficulty.expert">Expert</option></select></label>
+            <label><span class="sr-only" data-i18n="library.sizeLabel">Grid size</span><select id="sizeFilter" aria-label="Grid size" data-i18n-aria-label="library.sizeLabel"><option value="all" data-i18n="library.anySize">Any size</option><option value="small" data-i18n="library.smallSize">Up to 5 × 5</option><option value="medium" data-i18n="library.mediumSize">6–10 cells per side</option><option value="large" data-i18n="library.largeSize">11–15 cells per side</option></select></label>
+            <label><span class="sr-only" data-i18n="library.themeLabel">Theme</span><select id="themeFilter" aria-label="Theme" data-i18n-aria-label="library.themeLabel"><option value="all" data-i18n="library.anyTheme">Any theme</option><option value="Nature" data-i18n="theme.nature">Nature</option><option value="Animals" data-i18n="theme.animals">Animals</option><option value="Shapes" data-i18n="theme.shapes">Shapes</option><option value="Objects" data-i18n="theme.objects">Objects</option><option value="My creations" data-i18n="theme.myCreations">My creations</option></select></label>
+            <label><span class="sr-only" data-i18n="library.progressLabel">Progress</span><select id="progressFilter" aria-label="Progress" data-i18n-aria-label="library.progressLabel"><option value="all" data-i18n="library.anyProgress">Any progress</option><option value="not-started" data-i18n="library.notStarted">Not started</option><option value="in-progress" data-i18n="library.inProgress">In progress</option><option value="completed" data-i18n="library.completed">Completed</option></select></label>
+            <label><span class="sr-only" data-i18n="library.sortLabel">Sort puzzles</span><select id="sortFilter" aria-label="Sort puzzles" data-i18n-aria-label="library.sortLabel"><option value="featured" data-i18n="library.featured">Featured</option><option value="newest" data-i18n="library.newest">Newest</option><option value="popular" data-i18n="library.popular">Most played</option><option value="name" data-i18n="library.nameAZ">Name A–Z</option><option value="size" data-i18n="library.smallestFirst">Smallest first</option></select></label>
+          </div>
+          <p id="libraryCount" class="result-count"></p>
+          <div id="libraryGrid" class="puzzle-library-grid"></div>
+          <div id="libraryEmpty" class="empty-panel" hidden=""><p class="eyebrow" data-i18n="library.noMatchesEyebrow">NOTHING ON THIS SHELF</p><h2 data-i18n="library.noMatchesTitle">No puzzles match those filters.</h2><p data-i18n="library.noMatchesBody">Try another theme or clear your search.</p><button id="clearFiltersButton" class="button button-outline" type="button" data-i18n="action.clearFilters">Clear filters</button></div>
+        </section>
+
+        <section id="view-create" class="view-panel" hidden="">
+          <div class="page-heading">
+            <div><p class="eyebrow" data-i18n="creator.eyebrow">YOUR OWN LITTLE PICTURE</p><h1 data-i18n="creator.title">Draw a puzzle.</h1><p class="page-subtitle" data-i18n="creator.subtitle">Build a grid, check its clues, then save it to your personal shelf.</p></div>
+          </div>
+          <div class="creator-layout">
+            <form id="creatorForm" class="creator-form">
+              <label class="field-label"><span data-i18n="creator.puzzleName">Puzzle name</span><input id="creatorName" type="text" maxlength="48" placeholder="e.g. Little sailboat" data-i18n-placeholder="creator.namePlaceholder" required=""></label>
+              <label class="field-label"><span data-i18n="creator.description">Description (optional)</span><textarea id="creatorDescription" rows="3" maxlength="180" placeholder="A small hint about your picture" data-i18n-placeholder="creator.descriptionPlaceholder"></textarea></label>
+              <div class="dimension-fields">
+                <label class="field-label"><span data-i18n="creator.width">Width</span><input id="creatorWidth" type="number" min="5" max="15" value="5" inputmode="numeric"></label>
+                <label class="field-label"><span data-i18n="creator.height">Height</span><input id="creatorHeight" type="number" min="5" max="15" value="5" inputmode="numeric"></label>
+                <button id="resizeEditorButton" class="button button-outline resize-button" type="button" data-i18n="creator.applySize">Apply size</button>
+              </div>
+              <label class="field-label"><span data-i18n="creator.category">Theme</span><select id="creatorTheme"><option value="Nature" data-i18n="theme.nature">Nature</option><option value="Animals" data-i18n="theme.animals">Animals</option><option value="Shapes" data-i18n="theme.shapes">Shapes</option><option value="Objects" data-i18n="theme.objects">Objects</option></select></label>
+              <label class="field-label"><span data-i18n="creator.difficulty">Difficulty</span><select id="creatorDifficulty"><option value="Beginner" data-i18n="difficulty.beginner">Beginner</option><option value="Easy" data-i18n="difficulty.easy">Easy</option><option value="Intermediate" data-i18n="difficulty.intermediate">Intermediate</option><option value="Advanced" data-i18n="difficulty.advanced">Advanced</option><option value="Expert" data-i18n="difficulty.expert">Expert</option></select></label>
+              <div class="editor-mode-row"><span class="field-title" data-i18n="creator.drawMode">Draw mode</span><div class="mode-switch" role="group" aria-label="Editor mode" data-i18n-aria-label="creator.editorMode"><button id="drawModeButton" class="mode-button is-active" type="button" aria-pressed="true" data-i18n="creator.draw">Draw</button><button id="eraseModeButton" class="mode-button" type="button" aria-pressed="false" data-i18n="creator.erase">Erase</button></div></div>
+              <div class="creator-actions"><button id="validatePatternButton" class="button button-outline" type="button" data-i18n="creator.validate">Check pattern</button><button id="clearEditorButton" class="text-button" type="button" data-i18n="creator.clearGrid">Clear grid</button></div>
+              <p id="creatorFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+              <button class="button button-dark save-puzzle-button" type="submit"><span data-i18n="creator.saveDraft">Save to my library</span><span aria-hidden="true">↗</span></button>
+            </form>
+            <div class="editor-preview-card">
+              <div class="editor-preview-heading"><div><p class="eyebrow" data-i18n="creator.editorEyebrow">THE CANVAS</p><h2 data-i18n="creator.tapToDraw">Tap squares to draw</h2></div><span id="editorDimensions" class="mono-copy">5 × 5</span></div>
+              <div class="editor-grid-scroll"><div id="editorGrid" class="editor-grid" role="grid" aria-label="Puzzle editor grid" data-i18n-aria-label="creator.editorGrid"></div></div>
+              <div class="clue-preview"><p class="eyebrow" data-i18n="creator.cluePreview">CLUE PREVIEW</p><p id="editorCluePreview" class="muted-copy">Draw a few squares to see your clues.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-progress" class="view-panel" hidden="">
+          <div class="page-heading">
+            <div><p class="eyebrow" data-i18n="stats.eyebrow">A RECORD OF YOUR SOLVING</p><h1 data-i18n="stats.title">Progress, at your pace.</h1><p class="page-subtitle" data-i18n="stats.subtitle">A small look at the pictures you've uncovered.</p></div>
+            <button id="exportButton" class="button button-outline" type="button" data-i18n="settings.export">Export my progress</button>
+          </div>
+          <div class="stat-grid progress-stat-grid">
+            <article class="stat-card"><span class="stat-label" data-i18n="stats.puzzlesSolved">Puzzles solved</span><strong id="progressSolved">0</strong><span class="stat-foot" data-i18n="stats.solvedFoot">Pictures revealed</span></article>
+            <article class="stat-card"><span class="stat-label" data-i18n="stats.puzzlesStarted">Puzzles started</span><strong id="progressStarted">0</strong><span class="stat-foot" data-i18n="stats.startedFoot">Your puzzle sessions</span></article>
+            <article class="stat-card"><span class="stat-label" data-i18n="stats.currentStreak">Daily streak</span><strong><span id="progressStreak">0</span><span class="stat-unit" data-i18n="stats.days">days</span></strong><span class="stat-foot" data-i18n="stats.streakFoot">One day at a time</span></article>
+            <article class="stat-card"><span class="stat-label" data-i18n="stats.completionRate">Completion rate</span><strong id="progressCompletion">0%</strong><span class="stat-foot" data-i18n="stats.completionFoot">Of puzzles you've started</span></article>
+          </div>
+          <div class="stat-grid progress-detail-grid">
+            <article class="stat-card"><span class="stat-label" data-i18n="stats.bestTime">Best solve</span><strong id="progressBestTime">—</strong><span class="stat-foot" data-i18n="stats.bestTimeFoot">Fastest recorded solve</span></article>
+            <article class="stat-card"><span class="stat-label" data-i18n="stats.averageTime">Average solve</span><strong id="progressAverageTime">—</strong><span class="stat-foot" data-i18n="stats.averageTimeFoot">Across completed solves</span></article>
+            <article class="stat-card"><span class="stat-label" data-i18n="stats.longestStreak">Longest daily streak</span><strong><span id="progressLongestStreak">0</span><span class="stat-unit" data-i18n="stats.days">days</span></strong><span class="stat-foot" data-i18n="stats.longestStreakFoot">Daily challenges in a row</span></article>
+          </div>
+          <div class="progress-panels">
+            <article class="panel-card"><div class="section-heading panel-heading"><div><p class="eyebrow" data-i18n="stats.byDifficulty">BY DIFFICULTY</p><h2 data-i18n="stats.solvedByLevel">Solved by level</h2></div></div><div id="difficultyBreakdown" class="breakdown-list"></div></article>
+            <article class="panel-card"><div class="section-heading panel-heading"><div><p class="eyebrow" data-i18n="stats.milestones">MILESTONES</p><h2 data-i18n="stats.achievements">Achievements</h2></div></div><div id="achievementList" class="achievement-list"></div></article>
+          </div>
+          <div class="section-heading compact-heading"><div><p class="eyebrow" data-i18n="dashboard.lately">LATELY</p><h2 data-i18n="dashboard.recentActivity">Recent activity</h2></div></div>
+          <div id="progressActivityList" class="activity-list"></div>
+          <p id="progressActivityEmpty" class="empty-note" data-i18n="stats.noCompleted">Complete a puzzle and your history will begin here.</p>
+        </section>
+
+        <section id="view-settings" class="view-panel" hidden="">
+          <div class="page-heading"><div><p class="eyebrow" data-i18n="settings.eyebrow">MAKE IT YOURS</p><h1 data-i18n="settings.title">A few small preferences.</h1><p class="page-subtitle" data-i18n="settings.subtitle">Your choices are saved on this device or in your miniapp account.</p></div></div>
+          <div class="settings-layout">
+            <article class="panel-card settings-card"><div class="settings-section-heading"><div><p class="eyebrow" data-i18n="settings.appearance">APPEARANCE</p><h2 data-i18n="settings.lookFeel">Look and feel</h2></div></div>
+              <label class="setting-row"><span><strong data-i18n="settings.theme">Theme</strong><small data-i18n="settings.themeHelp">Choose a light paper or dark ink surface.</small></span><select id="themeSetting"><option value="light" data-i18n="settings.light">Light</option><option value="dark" data-i18n="settings.dark">Dark</option></select></label>
+              <label class="setting-row"><span><strong data-i18n="settings.largeCells">Larger board cells</strong><small data-i18n="settings.largeCellsHelp">Make the puzzle board easier to tap.</small></span><input id="largeCellsSetting" type="checkbox"></label>
+              <label class="setting-row"><span><strong data-i18n="settings.highlightLines">Highlight active line</strong><small data-i18n="settings.highlightHelp">Bring the selected row and column into focus.</small></span><input id="highlightSetting" type="checkbox" checked=""></label>
+            </article>
+            <article class="panel-card settings-card"><div class="settings-section-heading"><div><p class="eyebrow" data-i18n="settings.gameplay">GAMEPLAY</p><h2 data-i18n="settings.yourRules">Your rules</h2></div></div>
+              <label class="setting-row"><span><strong data-i18n="settings.showTimer">Show puzzle timer</strong><small data-i18n="settings.timerHelp">Timing still saves with your puzzle.</small></span><input id="timerSetting" type="checkbox" checked=""></label>
+              <div class="setting-row"><span><strong data-i18n="settings.autoSave">Progress saves automatically</strong><small data-i18n="settings.autoSaveHelp">Your board is saved as you solve.</small></span><span class="always-on" data-i18n="settings.alwaysOn">ALWAYS ON</span></div>
+            </article>
+            <article class="panel-card settings-card privacy-card"><div class="settings-section-heading"><div><p class="eyebrow" data-i18n="settings.yourData">YOUR DATA</p><h2 data-i18n="settings.keepOrClear">Keep or clear</h2></div></div><p class="muted-copy" data-i18n="settings.dataExplanation">Guest progress stays in this app's private storage. Export a copy any time, or clear your saved progress.</p><div class="settings-actions"><button id="settingsExportButton" class="button button-outline" type="button" data-i18n="settings.export">Export my progress</button><button id="clearProgressButton" class="text-button danger-text" type="button" data-i18n="settings.clearProgress">Clear saved progress</button></div></article>
+          </div>
+        </section>
+
+        <section id="view-publisher" class="view-panel" hidden="">
+          <div class="page-heading"><div><p class="eyebrow" data-i18n="publisher.eyebrow">A SMALL WAY OUT INTO THE WORLD</p><h1 data-i18n="publisher.title">Publish to GitHub Pages.</h1><p class="page-subtitle" data-i18n="publisher.subtitle">Push these app files to a repository, then turn on Pages from here.</p></div></div>
+          <div class="publisher-layout">
+            <article class="panel-card publisher-card">
+              <div class="publisher-step"><span class="step-index">01</span><div><p class="eyebrow" data-i18n="publisher.connectEyebrow">CONNECT YOUR ACCOUNT</p><h2 data-i18n="publisher.connectTitle">Use a scoped GitHub token.</h2></div></div>
+              <p class="muted-copy" data-i18n="publisher.tokenHelp">Create a fine-grained token limited to your target repository. Grant Contents read/write, Pages read/write, and Metadata read-only access.</p>
+              <form id="githubConnectForm" class="github-connect-form">
+                <label class="field-label" for="githubToken"><span data-i18n="publisher.tokenLabel">Fine-grained personal access token</span><input id="githubToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" data-i18n-placeholder="publisher.tokenPlaceholder"></label>
+                <button id="githubConnectButton" class="button button-dark" type="submit"><span data-i18n="publisher.connect">Connect GitHub</span><span aria-hidden="true">↗</span></button>
+              </form>
+              <p class="security-note"><span class="security-mark" aria-hidden="true">!</span><span data-i18n="publisher.securityNote">Your token is kept in memory for this page only. It is not saved or included in the app files. Revoke it after publishing if you prefer.</span></p>
+              <div id="githubAccountRow" class="github-account-row" hidden=""><span class="connected-indicator" aria-hidden="true"></span><span id="githubAccountLabel"></span><button id="githubDisconnectButton" class="text-button" type="button" data-i18n="publisher.disconnect">Disconnect</button></div>
+            </article>
+            <article id="repositoryPanel" class="panel-card publisher-card repository-panel" hidden="">
+              <div class="publisher-step"><span class="step-index">02</span><div><p class="eyebrow" data-i18n="publisher.chooseEyebrow">CHOOSE A DESTINATION</p><h2 data-i18n="publisher.chooseTitle">Select your repository.</h2></div></div>
+              <p class="muted-copy" data-i18n="publisher.repoHelp">Choose a repository you can write to. The app files will be committed to its default branch.</p>
+              <label class="field-label" for="repositorySelect"><span data-i18n="publisher.repositoryLabel">Repository</span><select id="repositorySelect"><option value="" data-i18n="publisher.chooseRepository">Choose a repository</option></select></label>
+              <div class="publish-file-list"><p class="eyebrow" data-i18n="publisher.filesEyebrow">FILES TO BE DEPLOYED</p><ul id="deployFileList"></ul></div>
+              <button id="publishButton" class="button button-dark publish-button" type="button" disabled=""><span data-i18n="publisher.pushAndLaunch">Push files and launch Pages</span><span aria-hidden="true">↗</span></button>
+              <p id="publishStatus" class="form-feedback" role="status" aria-live="polite"></p>
+              <a id="pagesResult" class="pages-result" href="#" target="_blank" rel="noopener noreferrer" hidden=""><span data-i18n="publisher.openSite">Open your published site</span><span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+          <p class="publisher-footnote" data-i18n="publisher.footnote">A repository must already exist. GitHub Pages availability and build time depend on your repository settings and plan.</p>
+        </section>
+      </main>
+      <footer class="page-footer"><span data-i18n="app.footer">MONOCHROME NONOGRAM</span><span data-i18n="app.footerNote">A little logic, a little stillness.</span></footer>
+    </div>
+  </div>
+
+  <dialog id="confirmDialog" class="app-dialog">
+    <form method="dialog" class="dialog-inner"><p class="eyebrow" data-i18n="dialog.oneMoment">ONE MOMENT</p><h2 id="confirmTitle">Are you sure?</h2><p id="confirmMessage" class="muted-copy"></p><div class="dialog-actions"><button id="confirmCancel" class="button button-outline" type="button" data-i18n="action.cancel">Cancel</button><button id="confirmAccept" class="button button-dark" type="button" data-i18n="action.confirm">Confirm</button></div></form>
+  </dialog>
+  <dialog id="completionDialog" class="app-dialog completion-dialog">
+    <div class="dialog-inner"><p class="eyebrow" data-i18n="game.completedEyebrow">PICTURE REVEALED</p><h2 data-i18n="game.completedTitle">A lovely little solve.</h2><p id="completionMessage" class="muted-copy"></p><div class="completion-time"><span data-i18n="game.yourTime">YOUR TIME</span><strong id="completionTime">00:00</strong></div><div class="dialog-actions"><button id="completionBack" class="button button-outline" type="button" data-i18n="action.backToOverview">Back to overview</button><button id="nextPuzzleButton" class="button button-dark" type="button"><span data-i18n="action.nextPuzzle">Next puzzle</span><span aria-hidden="true">→</span></button></div></div>
+  </dialog>
+
+  
+<script>
+(function() {
+  'use strict';
+
+  // Prevent double-initialization
+  if (window.__miniappPreviewInstrumented) return;
+  window.__miniappPreviewInstrumented = true;
+
+  var MAX_MESSAGE_LENGTH = 2000;
+  var MAX_MESSAGES_PER_ENTRY = 10;
+  var MAX_BUFFER_ENTRIES = 500;
+
+  function generateSessionId() {
+    try {
+      if (window.crypto && window.crypto.getRandomValues) {
+        var bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        var hex = '';
+        for (var i = 0; i < bytes.length; i++) {
+          var h = bytes[i].toString(16);
+          if (h.length === 1) h = '0' + h;
+          hex += h;
+        }
+        return hex;
+      }
+    } catch (e) {}
+    return String(Date.now()) + '-' + Math.random().toString(16).slice(2);
+  }
+
+  var sessionId = generateSessionId();
+  var seq = 0;
+  var buffer = [];
+  // Set when signalReady() fires; null until then. Ships in the backlog
+  // snapshot so the builder can tell a booted app from a dead shell.
+  var readyAt = null;
+
+  // Boot snapshot computed at backlog-request time: visible text volume and
+  // interactive element count are the hardened boot criteria (an app with a
+  // silent console but ~0 text and 0 interactive elements is a broken shell).
+  function computeSnapshot() {
+    try {
+      return {
+        bodyTextChars: (document.body ? document.body.innerText.trim().length : 0),
+        interactiveCount: document.querySelectorAll('button, a[href], input, select, textarea, [role="button"]').length,
+        readyAt: readyAt
+      };
+    } catch (e) {
+      return { bodyTextChars: 0, interactiveCount: 0, readyAt: readyAt };
+    }
+  }
+
+  function clampBuffer() {
+    if (buffer.length > MAX_BUFFER_ENTRIES) {
+      buffer.splice(0, buffer.length - MAX_BUFFER_ENTRIES);
+    }
+  }
+
+  // Helper to safely stringify and truncate messages
+  function safeStringify(val) {
+    if (val === null) return 'null';
+    if (val === undefined) return 'undefined';
+    if (typeof val === 'string') {
+      return val.length > MAX_MESSAGE_LENGTH
+        ? val.slice(0, MAX_MESSAGE_LENGTH) + '...'
+        : val;
+    }
+    if (typeof val === 'number' || typeof val === 'boolean') {
+      return String(val);
+    }
+    if (val instanceof Error) {
+      return val.stack || val.message || String(val);
+    }
+    try {
+      var str = JSON.stringify(val, null, 2);
+      return str.length > MAX_MESSAGE_LENGTH
+        ? str.slice(0, MAX_MESSAGE_LENGTH) + '...'
+        : str;
+    } catch (e) {
+      try {
+        return String(val);
+      } catch (e2) {
+        return '[Unserializable]';
+      }
+    }
+  }
+
+  function postToParent(payload, targetOrigin) {
+    if (!window.parent || window.parent === window) return;
+    try {
+      window.parent.postMessage(payload, targetOrigin || '*');
+    } catch (e) {
+      // Silently ignore postMessage errors
+    }
+  }
+
+  function record(level, messages, meta) {
+    seq += 1;
+    var entry = {
+      type: 'miniapp-console',
+      sessionId: sessionId,
+      seq: seq,
+      level: level,
+      messages: messages,
+      ts: Date.now()
+    };
+    if (meta && typeof meta === 'object') {
+      entry.meta = meta;
+    }
+    buffer.push(entry);
+    clampBuffer();
+    postToParent(entry, '*');
+  }
+
+  function recordArgs(level, args, meta) {
+    var messages = [];
+    var len = Math.min(args.length, MAX_MESSAGES_PER_ENTRY);
+    for (var i = 0; i < len; i++) {
+      messages.push(safeStringify(args[i]));
+    }
+    if (args.length > MAX_MESSAGES_PER_ENTRY) {
+      messages.push('... and ' + (args.length - MAX_MESSAGES_PER_ENTRY) + ' more');
+    }
+    record(level, messages, meta);
+  }
+
+  // Save original console methods
+  var origLog = console.log;
+  var origWarn = console.warn;
+  var origError = console.error;
+
+  // Override console methods
+  console.log = function() {
+    recordArgs('log', arguments);
+    return origLog.apply(console, arguments);
+  };
+
+  console.warn = function() {
+    recordArgs('warn', arguments);
+    return origWarn.apply(console, arguments);
+  };
+
+  console.error = function() {
+    recordArgs('error', arguments);
+    return origError.apply(console, arguments);
+  };
+
+  function formatResourceTarget(target) {
+    try {
+      if (!target) return null;
+      var tag = (target.tagName || '').toString().toLowerCase();
+      var url = '';
+      if (tag === 'script') url = target.src || '';
+      else if (tag === 'link') url = target.href || '';
+      else if (tag === 'img') url = target.src || '';
+      else if (tag === 'audio' || tag === 'video') url = target.src || '';
+      else url = target.src || target.href || '';
+      return { tag: tag || 'unknown', url: url || '' };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function onCaptureError(event) {
+    try {
+      // Resource load errors: event.target is the element that failed to load.
+      if (event && event.target && event.target !== window) {
+        var info = formatResourceTarget(event.target);
+        if (info) {
+          record(
+            'error',
+            ['Resource failed to load: ' + info.tag + ' ' + info.url],
+            { kind: 'resource-error', tag: info.tag, url: info.url }
+          );
+          return;
+        }
+      }
+
+      // Some browsers also deliver ErrorEvent objects here.
+      if (event && typeof event.message === 'string') {
+        var message = event.message || 'Unknown error';
+        var source = event.filename || '';
+        var line = event.lineno || 0;
+        var col = event.colno || 0;
+        var stack = event.error && event.error.stack ? event.error.stack : '';
+
+        var errorMsg = message;
+        if (source) {
+          errorMsg += ' at ' + source;
+          if (line) {
+            errorMsg += ':' + line;
+            if (col) errorMsg += ':' + col;
+          }
+        }
+        if (stack && errorMsg.indexOf(stack) === -1) {
+          errorMsg += '\n' + stack;
+        }
+
+        record('error', [errorMsg], {
+          kind: 'js-error-event',
+          filename: source,
+          lineno: line,
+          colno: col
+        });
+      }
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  // Capture resource load errors (and some JS errors) in capture phase.
+  window.addEventListener('error', onCaptureError, true);
+
+  // Capture unhandled promise rejections
+  window.addEventListener('unhandledrejection', function(event) {
+    var reason = event.reason;
+    var message = 'Unhandled Promise Rejection: ';
+
+    if (reason instanceof Error) {
+      message += reason.stack || reason.message || String(reason);
+    } else {
+      message += safeStringify(reason);
+    }
+
+    record('error', [message], { kind: 'unhandledrejection' });
+  });
+
+  // Capture CSP violations when supported (JS-only)
+  try {
+    document.addEventListener('securitypolicyviolation', function(event) {
+      try {
+        var violated = event.violatedDirective || event.effectiveDirective || '';
+        var blocked = event.blockedURI || '';
+        var srcFile = event.sourceFile || '';
+        var line = event.lineNumber || 0;
+        var col = event.columnNumber || 0;
+        var sample = event.sample || '';
+        var msg = 'CSP Violation: ' + violated;
+        if (blocked) msg += ' blocked=' + blocked;
+        if (srcFile) {
+          msg += ' at ' + srcFile;
+          if (line) {
+            msg += ':' + line;
+            if (col) msg += ':' + col;
+          }
+        }
+        if (sample) msg += ' sample=' + sample;
+
+        record('error', [msg], {
+          kind: 'csp-violation',
+          violatedDirective: violated,
+          blockedURI: blocked,
+          sourceFile: srcFile,
+          lineNumber: line,
+          columnNumber: col,
+          disposition: event.disposition || ''
+        });
+      } catch (e) {}
+    });
+  } catch (e) {}
+
+  // Worker / SharedWorker error capture (best-effort)
+  function attachWorkerListeners(workerLike, scriptUrl, workerKind) {
+    if (!workerLike || !workerLike.addEventListener) return;
+    try {
+      workerLike.addEventListener('error', function(ev) {
+        try {
+          var msg = ev && ev.message ? String(ev.message) : 'Worker error';
+          var file = ev && ev.filename ? String(ev.filename) : '';
+          var line = ev && ev.lineno ? Number(ev.lineno) : 0;
+          var col = ev && ev.colno ? Number(ev.colno) : 0;
+          var stack = ev && ev.error && ev.error.stack ? String(ev.error.stack) : '';
+
+          var combined = msg;
+          if (file) {
+            combined += ' at ' + file;
+            if (line) {
+              combined += ':' + line;
+              if (col) combined += ':' + col;
+            }
+          }
+          if (stack && combined.indexOf(stack) === -1) {
+            combined += '\n' + stack;
+          }
+
+          record('error', [combined], {
+            kind: 'worker-error',
+            workerKind: workerKind,
+            scriptUrl: scriptUrl || ''
+          });
+        } catch (e) {}
+      });
+
+      workerLike.addEventListener('messageerror', function() {
+        record('error', ['Worker messageerror'], {
+          kind: 'worker-messageerror',
+          workerKind: workerKind,
+          scriptUrl: scriptUrl || ''
+        });
+      });
+    } catch (e) {}
+  }
+
+  var patchedWorkers = { worker: false, sharedworker: false };
+
+  function patchWorkerConstructor(name) {
+    try {
+      if (name === 'Worker' && patchedWorkers.worker) return;
+      if (name === 'SharedWorker' && patchedWorkers.sharedworker) return;
+
+      var Original = window[name];
+      if (typeof Original !== 'function') return;
+
+      function Patched(scriptURL, options) {
+        var instance = new Original(scriptURL, options);
+        try {
+          if (name === 'SharedWorker') {
+            attachWorkerListeners(instance, scriptURL, 'sharedworker');
+            if (instance.port) {
+              attachWorkerListeners(instance.port, scriptURL, 'sharedworker-port');
+            }
+          } else {
+            attachWorkerListeners(instance, scriptURL, 'worker');
+          }
+        } catch (e) {}
+        return instance;
+      }
+
+      Patched.prototype = Original.prototype;
+      try {
+        Object.setPrototypeOf(Patched, Original);
+      } catch (e) {}
+
+      window[name] = Patched;
+
+      if (name === 'Worker') patchedWorkers.worker = true;
+      if (name === 'SharedWorker') patchedWorkers.sharedworker = true;
+    } catch (e) {}
+  }
+
+  patchWorkerConstructor('Worker');
+  patchWorkerConstructor('SharedWorker');
+
+  // Handle screenshot requests from parent
+  var html2canvasPromise = null;
+
+  function ensureHtml2Canvas() {
+    if (typeof html2canvas === 'function') {
+      return Promise.resolve(html2canvas);
+    }
+    if (html2canvasPromise) return html2canvasPromise;
+
+    html2canvasPromise = new Promise(function(resolve, reject) {
+      try {
+        var script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+        script.async = true;
+        script.onload = function() {
+          if (typeof html2canvas === 'function') {
+            resolve(html2canvas);
+          } else {
+            reject(new Error('html2canvas loaded but not available'));
+          }
+        };
+        script.onerror = function() {
+          reject(new Error('Failed to load html2canvas'));
+        };
+        (document.head || document.documentElement || document.body).appendChild(script);
+      } catch (e) {
+        reject(e);
+      }
+    });
+
+    return html2canvasPromise;
+  }
+
+  window.addEventListener('message', function(event) {
+    // Only respond to parent window
+    if (event.source !== window.parent) return;
+
+    if (event.data && event.data.type === 'miniapp-parent-request-backlog') {
+      try {
+        postToParent({
+          type: 'miniapp-console-backlog',
+          sessionId: sessionId,
+          lastSeq: seq,
+          entries: buffer.slice(0),
+          snapshot: computeSnapshot(),
+          ts: Date.now()
+        }, event.origin || '*');
+      } catch (e) {}
+      return;
+    }
+
+    if (!event.data || event.data.type !== 'request-miniapp-screenshot') return;
+
+    // Check if html2canvas is available
+    // Capture screenshot
+    ensureHtml2Canvas()
+      .then(function() {
+        return html2canvas(document.body, {
+          useCORS: true,
+          allowTaint: true,
+          scale: window.devicePixelRatio || 1,
+          logging: false,
+          backgroundColor: null
+        });
+      })
+      .then(function(canvas) {
+        var dataUrl = canvas.toDataURL('image/png');
+        try {
+          event.source.postMessage({
+            type: 'miniapp-screenshot',
+            imageDataUrl: dataUrl,
+            ts: Date.now()
+          }, event.origin || '*');
+        } catch (e) {
+          try {
+            event.source.postMessage({
+              type: 'miniapp-screenshot-error',
+              error: 'Failed to send screenshot: ' + String(e)
+            }, event.origin || '*');
+          } catch (e2) {}
+        }
+      })
+      .catch(function(err) {
+        try {
+          event.source.postMessage({
+            type: 'miniapp-screenshot-error',
+            error: String(err)
+          }, event.origin || '*');
+        } catch (e) {}
+      });
+  });
+
+  // Signal that the preview is ready
+  function signalReady() {
+    try {
+      readyAt = Math.round(performance.now());
+    } catch (e) {}
+    if (!window.parent || window.parent === window) return;
+    try {
+      window.parent.postMessage({
+        type: 'miniapp-preview-ready',
+        sessionId: sessionId,
+        ts: Date.now()
+      }, '*');
+    } catch (e) {}
+  }
+
+  // Signal ready on DOMContentLoaded or immediately if already loaded
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', signalReady);
+  } else {
+    // DOM already loaded, signal ready after a small delay to ensure scripts have run
+    setTimeout(signalReady, 100);
+  }
+})();
+</script><script src="https://miniapps.ai/sdk/miniapps-ai-v1.js"></script><script src="https://miniapps.ai/sdk/miniapp-i18n-v1.js"></script><script type="module" src="main.js"></script>
+
+</body></html>
