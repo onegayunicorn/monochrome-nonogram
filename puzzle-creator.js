@@ -1,4 +1,4 @@
-import { inspectPuzzle, matrixToRows } from './nonogram-engine.js';
+import { inspectPuzzle, matrixToRows, normalizeMatrix } from './nonogram-engine.js';
 import { validatePuzzle } from './puzzle-validator.js';
 
 const $ = (id) => document.getElementById(id);
@@ -7,6 +7,7 @@ export function createPuzzleCreator(options) {
   const { t, getState, scheduleSave, renderLibrary, showNotice, requestConfirm } = options;
   let matrix = Array.from({ length: 5 }, () => Array(5).fill(0));
   let mode = 'draw';
+  let matrixSource = 'drawn';
 
   function setFeedback(message, kind = '') {
     const feedback = $('creatorFeedback');
@@ -65,6 +66,7 @@ export function createPuzzleCreator(options) {
     }
     const resize = () => {
       matrix = Array.from({ length: height }, () => Array(width).fill(0));
+      matrixSource = 'drawn';
       render();
       setFeedback(t('creator.dimensionsChanged', { width, height }));
     };
@@ -79,13 +81,28 @@ export function createPuzzleCreator(options) {
     const inspection = validatePuzzle(matrix);
     if (!title) { setFeedback(t('creator.nameRequired'), 'error'); $('creatorName').focus(); return; }
     if (!inspection.valid) { setFeedback(t('creator.patternNeedsSquares'), 'error'); return; }
+    let normalized;
+    let audit;
+    try {
+      normalized = normalizeMatrix(matrix);
+      audit = inspectPuzzle(normalized);
+    } catch {
+      setFeedback(t('creator.patternNeedsSquares'), 'error');
+      return;
+    }
+    if (!audit.valid) { setFeedback(t('creator.patternNeedsSquares'), 'error'); return; }
     const puzzle = {
       id: `custom-${Date.now()}`,
       title,
       description: $('creatorDescription').value.trim(),
       theme: $('creatorTheme').value,
       difficulty: $('creatorDifficulty').value,
-      solution: matrixToRows(matrix),
+      matrix: normalized,
+      solution: matrixToRows(normalized),
+      clues: audit.clues,
+      filledCells: audit.filled,
+      source: matrixSource,
+      audit: { width: audit.width, height: audit.height, filled: audit.filled, clues: audit.clues, checkedAt: new Date().toISOString() },
       createdAt: new Date().toISOString(),
     };
     getState().customPuzzles.unshift(puzzle);
@@ -111,11 +128,13 @@ export function createPuzzleCreator(options) {
       const row = Number(cell.dataset.row);
       const column = Number(cell.dataset.column);
       matrix[row][column] = mode === 'draw' ? 1 : 0;
+      matrixSource = 'drawn';
       render();
       $('editorGrid').querySelector(`[data-row="${row}"][data-column="${column}"]`)?.focus({ preventScroll: true });
     });
     $('clearEditorButton').addEventListener('click', () => {
       matrix = matrix.map((row) => row.map(() => 0));
+      matrixSource = 'drawn';
       render();
       setFeedback('');
     });
@@ -136,11 +155,12 @@ export function createPuzzleCreator(options) {
     });
   }
 
-  function loadMatrix(nextMatrix) {
+  function loadMatrix(nextMatrix, options = {}) {
     if (!Array.isArray(nextMatrix) || !nextMatrix.length || !Array.isArray(nextMatrix[0])) return false;
     const height = Math.max(5, Math.min(50, nextMatrix.length));
     const width = Math.max(5, Math.min(50, nextMatrix[0].length));
     matrix = Array.from({ length: height }, (_, row) => Array.from({ length: width }, (_, column) => nextMatrix[row]?.[column] ? 1 : 0));
+    matrixSource = options.source || 'imported';
     $('creatorWidth').value = String(width);
     $('creatorHeight').value = String(height);
     render();

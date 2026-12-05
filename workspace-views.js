@@ -14,6 +14,7 @@ export function createWorkspaceViews(options) {
     difficultyLabel,
     gameplay,
     startPuzzle,
+    deletePuzzle,
     setView,
     dateLabel,
     todayISO,
@@ -140,6 +141,7 @@ export function createWorkspaceViews(options) {
 
   function renderPuzzleCard(puzzle) {
     const state = getState();
+    const isCustom = state.customPuzzles.some((item) => item.id === puzzle.id);
     const card = document.createElement('article');
     card.className = 'puzzle-card';
     const preview = document.createElement('div');
@@ -164,6 +166,18 @@ export function createWorkspaceViews(options) {
     const completed = Boolean(state.completed[puzzle.id]);
     const inProgress = Boolean(state.progress[puzzle.id]);
     top.append(difficulty);
+    if (isCustom) {
+      const customBadge = document.createElement('span');
+      customBadge.className = 'difficulty-badge';
+      customBadge.textContent = t('library.customBadge');
+      top.append(customBadge);
+    }
+    if (isCustom && puzzle.source === 'image') {
+      const uploadBadge = document.createElement('span');
+      uploadBadge.className = 'difficulty-badge';
+      uploadBadge.textContent = t('library.uploadedBadge');
+      top.append(uploadBadge);
+    }
     if (completed || inProgress) {
       const badge = document.createElement('span');
       badge.className = completed ? 'completion-badge' : 'difficulty-badge';
@@ -184,7 +198,19 @@ export function createWorkspaceViews(options) {
     button.textContent = t(completed ? 'library.replayPuzzle' : inProgress ? 'library.resumePuzzle' : 'library.startPuzzle');
     button.setAttribute('aria-label', `${button.textContent}: ${puzzleTitle(puzzle)}`);
     button.addEventListener('click', () => startPuzzle(puzzle.id, Boolean(state.progress[puzzle.id]?.isDaily)));
-    body.append(top, title, description, meta, button);
+    const actions = document.createElement('div');
+    actions.className = 'puzzle-card-actions';
+    actions.append(button);
+    if (isCustom) {
+      const deleteButton = document.createElement('button');
+      deleteButton.type = 'button';
+      deleteButton.className = 'text-button danger-text';
+      deleteButton.textContent = t('library.deletePuzzle');
+      deleteButton.setAttribute('aria-label', `${deleteButton.textContent}: ${puzzleTitle(puzzle)}`);
+      deleteButton.addEventListener('click', () => deletePuzzle?.(puzzle.id));
+      actions.append(deleteButton);
+    }
+    body.append(top, title, description, meta, actions);
     card.append(preview, body);
     return card;
   }

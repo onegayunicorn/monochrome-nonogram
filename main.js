@@ -5,6 +5,7 @@ import { createSettingsFeature } from './settings-feature.js';
 import { createGitHubPublishingUI } from './github-publishing-ui.js';
 import { registerOfflineSupport } from './offline-support.js';
 import { loadImageFile, matrixFromImage, normalizeGridSize, fromTemplate } from './offline-ai.js';
+import { normalizeMatrix, inspectPuzzle } from './nonogram-engine.js';
 import { createBackgroundEngine } from './background-engine.js';
 import { createScreensaver } from './screensaver.js';
 import { createAdultContent } from './adult-content.js';
@@ -114,8 +115,25 @@ function showNotice(message, kind = '') {
   if (message) window.setTimeout(() => { if (node.textContent === message) node.hidden = true; }, 4600);
 }
 
+function normalizeCustomPuzzle(puzzle) {
+  try {
+    const matrix = normalizeMatrix(puzzle?.matrix || puzzle?.solution);
+    const audit = inspectPuzzle(matrix);
+    if (!audit.valid) return null;
+    return {
+      ...puzzle,
+      matrix,
+      clues: puzzle.clues || audit.clues,
+      filledCells: Number(puzzle.filledCells) || audit.filled,
+      audit: { ...puzzle.audit, width: audit.width, height: audit.height, filled: audit.filled, clues: audit.clues },
+    };
+  } catch {
+    return null;
+  }
+}
+
 function allPuzzles() {
-  const personal = state.customPuzzles.map((puzzle) => ({ ...puzzle, matrix: puzzle.matrix || puzzle.solution }));
+  const personal = state.customPuzzles.map(normalizeCustomPuzzle).filter(Boolean);
   const adult = adultContent?.list?.() || [];
   return [...SEED_PUZZLES, ...personal, ...adult];
 }
@@ -151,11 +169,31 @@ function setView(view) {
   $('sidebarScrim').hidden = true;
 }
 
-function requestConfirm(titleKey, messageKey, action) {
+function requestConfirm(titleKey, messageKey, action, values) {
   confirmAction = action;
-  $('confirmTitle').textContent = t(titleKey);
-  $('confirmMessage').textContent = t(messageKey);
+  $('confirmTitle').textContent = t(titleKey, values);
+  $('confirmMessage').textContent = t(messageKey, values);
   $('confirmDialog').showModal();
+}
+
+function deleteCustomPuzzle(id) {
+  const puzzle = state.customPuzzles.find((item) => item.id === id);
+  if (!puzzle) return;
+  requestConfirm('library.deleteTitle', 'library.deleteMessage', () => {
+    state.customPuzzles = state.customPuzzles.filter((item) => item.id !== id);
+    delete state.progress[id];
+    delete state.completed[id];
+    delete state.playCounts[id];
+    if (state.currentPuzzleId === id) {
+      state.currentPuzzleId = null;
+      gameplay?.discard();
+    }
+    scheduleSave();
+    views.renderDashboard();
+    views.renderLibrary();
+    views.renderProgress();
+    showNotice(t('library.deletedNotice', { title: puzzle.title || t('library.customBadge') }), 'success');
+  }, { title: puzzle.title || t('library.customBadge') });
 }
 
 function startPuzzle(id, daily = false) {
@@ -288,7 +326,7 @@ function bindImageCreator() {
     try {
       const size = normalizeGridSize($('imageGridSize').value);
       const result = matrixFromImage(image, size, size, { threshold: Number($('imageThreshold').value), crop: Number($('imageCrop').value), rotation, invert: $('imageInvert').checked });
-      creator.loadMatrix(result.matrix);
+      creator.loadMatrix(result.matrix, { source: 'image' });
       $('imageUploadFeedback').textContent = t('creator.imageConverted', { width: size, height: size, mode: $('creatorColorSetting').checked ? t('creator.colorOn') : t('creator.colorOff') });
     } catch (error) { $('imageUploadFeedback').textContent = error.message || t('creator.imageError'); }
   });
@@ -299,7 +337,7 @@ function bindImageCreator() {
     const prompt = window.prompt(t('creator.assistantPrompt'), 'heart');
     if (!prompt) return;
     const key = /book/i.test(prompt) ? 'books' : /cuff/i.test(prompt) ? 'cuffs' : /couple/i.test(prompt) ? 'couple' : /anatom/i.test(prompt) ? 'anatomy' : /smil/i.test(prompt) ? 'smiley' : /random/i.test(prompt) ? 'random' : 'heart';
-    creator.loadMatrix(fromTemplate(key, 9, 9));
+    creator.loadMatrix(fromTemplate(key, 9, 9), { source: 'assistant' });
     showNotice(t('creator.assistantDone'), 'success');
   });
 }
@@ -316,7 +354,7 @@ async function init() {
   gameplay = createGameplay({ t, getPuzzle, getProgress: (id) => state.progress[id], getSettings: () => state.settings, onProgress, onCompleted, navigate: setView, requestConfirm });
   creator = createPuzzleCreator({ t, getState: () => state, scheduleSave, renderLibrary: () => views?.renderLibrary(), showNotice, requestConfirm });
   settingsFeature = createSettingsFeature({ t, getState: () => state, scheduleSave, requestConfirm, showNotice, resetAll: async () => { state = structuredClone(DEFAULT_STATE); await window.miniappsAI?.storage?.removeItem?.(STORAGE_KEY); location.reload(); }, refreshGame: () => gameplay?.refresh() });
-  views = createWorkspaceViews({ t, getState: () => state, getPuzzles: allPuzzles, getPuzzle, puzzleTitle, puzzleDescription, themeLabel, difficultyLabel, gameplay, startPuzzle, setView, dateLabel, todayISO, dailyPuzzle, currentStreak, completionRate, solvedCount, startedCount, formatTime });
+  views = createWorkspaceViews({ t, getState: () => state, getPuzzles: allPuzzles, getPuzzle, puzzleTitle, puzzleDescription, themeLabel, difficultyLabel, gameplay, startPuzzle, deletePuzzle: deleteCustomPuzzle, setView, dateLabel, todayISO, dailyPuzzle, currentStreak, completionRate, solvedCount, startedCount, formatTime });
   screensaver = createScreensaver({ getSettings: () => state.settings, onPause: () => gameplay?.pause(), onResume: () => { if (!$('view-play').hidden) gameplay?.show(); } });
   bindNavigation();
   bindConfirm();

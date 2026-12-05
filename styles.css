@@ -354,7 +354,9 @@ h1, h2, h3 { margin-top: 0; }
 .puzzle-card h3 { margin: 12px 0 3px; font-family: var(--font-serif); font-size: 20px; font-weight: 400; }
 .puzzle-card-description { min-height: 36px; margin: 0; color: var(--color-muted); font-size: 11px; line-height: 1.55; }
 .puzzle-card-meta { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 14px; color: var(--color-muted); font-family: var(--font-mono); font-size: 9px; }
-.puzzle-card .button { width: 100%; min-height: 38px; margin-top: auto; }
+.puzzle-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 14px; margin-top: auto; }
+.puzzle-card-actions .button { flex: 1 1 150px; min-height: 38px; }
+.puzzle-card-actions .text-button { flex: 0 0 auto; min-height: 38px; }
 
 .game-card { padding: 22px; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); }
 .game-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: 17px; border-bottom: 1px solid var(--color-line); }

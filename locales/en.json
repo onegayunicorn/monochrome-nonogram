@@ -201,7 +201,12 @@
     "completedBadge": "Solved",
     "inProgressBadge": "In progress",
     "puzzleMeta": "{width} × {height} · {theme}",
-    "customBadge": "YOUR PUZZLE"
+    "customBadge": "YOUR PUZZLE",
+    "uploadedBadge": "UPLOADED",
+    "deletePuzzle": "Delete",
+    "deleteTitle": "Delete this puzzle?",
+    "deleteMessage": "Remove “{title}” and its saved progress from your library?",
+    "deletedNotice": "{title} was removed from your library."
   },
   "creator": {
     "eyebrow": "YOUR OWN LITTLE PICTURE",
