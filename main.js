@@ -28,7 +28,6 @@ const t = (key, values) => {
 };
 
 async function loadFallbackCatalog() {
-  if (window.miniappI18n?.t) return;
   try {
     const response = await fetch(new URL('./locales/en.json', import.meta.url), { cache: 'no-store' });
     if (!response.ok) return;
