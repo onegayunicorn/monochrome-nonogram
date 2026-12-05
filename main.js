@@ -260,15 +260,29 @@ function bindExtraSettings() {
 function bindImageCreator() {
   let image = null;
   let rotation = 0;
+  const updateImagePreview = () => {
+    const preview = $('imagePreview');
+    preview.style.filter = $('creatorColorSetting').checked ? 'none' : 'grayscale(1)';
+    preview.style.transform = `rotate(${rotation}deg)`;
+  };
   $('creatorImageInput').addEventListener('change', async (event) => {
+    image = null;
+    rotation = 0;
+    const preview = $('imagePreview');
+    preview.removeAttribute('src');
+    preview.hidden = true;
+    $('imageControls').hidden = true;
     try {
       image = await loadImageFile(event.target.files[0]);
-      const preview = $('imagePreview');
       preview.src = image.src;
       preview.hidden = false;
       $('imageControls').hidden = false;
+      updateImagePreview();
       $('imageUploadFeedback').textContent = t('creator.imageReady');
-    } catch (error) { $('imageUploadFeedback').textContent = error.message || t('creator.imageError'); }
+    } catch (error) {
+      event.target.value = '';
+      $('imageUploadFeedback').textContent = error.message || t('creator.imageError');
+    }
   });
   $('convertImageButton').addEventListener('click', () => {
     if (!image) { $('imageUploadFeedback').textContent = t('creator.chooseImage'); return; }
@@ -279,8 +293,9 @@ function bindImageCreator() {
       $('imageUploadFeedback').textContent = t('creator.imageConverted', { width: size, height: size, mode: $('creatorColorSetting').checked ? t('creator.colorOn') : t('creator.colorOff') });
     } catch (error) { $('imageUploadFeedback').textContent = error.message || t('creator.imageError'); }
   });
-  $('rotateLeftButton').addEventListener('click', () => { rotation = (rotation + 270) % 360; $('imagePreview').style.transform = `rotate(${rotation}deg)`; });
-  $('rotateRightButton').addEventListener('click', () => { rotation = (rotation + 90) % 360; $('imagePreview').style.transform = `rotate(${rotation}deg)`; });
+  $('rotateLeftButton').addEventListener('click', () => { rotation = (rotation + 270) % 360; updateImagePreview(); });
+  $('rotateRightButton').addEventListener('click', () => { rotation = (rotation + 90) % 360; updateImagePreview(); });
+  $('creatorColorSetting').addEventListener('change', updateImagePreview);
   $('offlineAssistButton').addEventListener('click', () => {
     const prompt = window.prompt(t('creator.assistantPrompt'), 'heart');
     if (!prompt) return;

@@ -59,7 +59,8 @@ export function matrixFromImage(image, width, height, options = {}) {
 }
 
 export function loadImageFile(file) {
-  if (!file || !/^image\/(png|jpeg|webp)$/.test(file.type)) throw new Error('Choose a PNG, JPEG, or WebP image.');
+  const mimeType = String(file?.type || '').toLowerCase();
+  if (!file || !/^image\/(png|jpeg|webp)$/.test(mimeType)) throw new Error('Choose a PNG, JPEG, or WebP image.');
   if (file.size > 8 * 1024 * 1024) throw new Error('Images must be 8 MB or smaller.');
   return new Promise((resolve, reject) => {
     const reader = new FileReader();

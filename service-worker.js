@@ -1,4 +1,4 @@
-const CACHE_NAME = 'monochrome-nonogram-shell-v2';
+const CACHE_NAME = 'monochrome-nonogram-shell-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -50,7 +50,7 @@ self.addEventListener('fetch', (event) => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(request);
     const refreshFirst = request.mode === 'navigate'
-      || ['document', 'script', 'style'].includes(request.destination)
+      || ['document', 'script', 'style', 'manifest'].includes(request.destination)
       || new URL(request.url).pathname.endsWith('/locales/en.json');
 
     if (cached && !refreshFirst) return cached;
