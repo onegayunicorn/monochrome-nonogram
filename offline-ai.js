@@ -33,6 +33,7 @@ export function matrixFromImage(image, width, height, options = {}) {
   const brightness = Number(options.brightness ?? 0);
   const contrast = Number(options.contrast ?? 0);
   const threshold = Number(options.threshold ?? 128);
+  const invert = Boolean(options.invert);
   context.filter = `brightness(${100 + brightness}%) contrast(${100 + contrast}%)`;
   const crop = Math.max(0, Math.min(35, Number(options.crop ?? 0))) / 100;
   const sourceSize = Math.min(image.width, image.height) * (1 - crop);
@@ -53,14 +54,14 @@ export function matrixFromImage(image, width, height, options = {}) {
   for (let y = 0; y < height; y += 1) for (let x = 0; x < width; x += 1) {
     const i = (y * width + x) * 4;
     const value = (data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114);
-    matrix[y][x] = value < threshold ? 1 : 0;
+    matrix[y][x] = invert ? (value >= threshold ? 1 : 0) : (value < threshold ? 1 : 0);
   }
   return { matrix, clues: generateClues(matrix), canvas };
 }
 
 export function loadImageFile(file) {
   const mimeType = String(file?.type || '').toLowerCase();
-  if (!file || !/^image\/(png|jpeg|webp)$/.test(mimeType)) throw new Error('Choose a PNG, JPEG, or WebP image.');
+  if (!file || !/^image\/(png|jpeg|webp|svg\+xml)$/.test(mimeType)) throw new Error('Choose a PNG, JPEG, WebP, or SVG image.');
   if (file.size > 8 * 1024 * 1024) throw new Error('Images must be 8 MB or smaller.');
   return new Promise((resolve, reject) => {
     const reader = new FileReader();

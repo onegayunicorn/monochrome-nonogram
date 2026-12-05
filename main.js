@@ -287,7 +287,7 @@ function bindImageCreator() {
     if (!image) { $('imageUploadFeedback').textContent = t('creator.chooseImage'); return; }
     try {
       const size = normalizeGridSize($('imageGridSize').value);
-      const result = matrixFromImage(image, size, size, { threshold: Number($('imageThreshold').value), crop: Number($('imageCrop').value), rotation });
+      const result = matrixFromImage(image, size, size, { threshold: Number($('imageThreshold').value), crop: Number($('imageCrop').value), rotation, invert: $('imageInvert').checked });
       creator.loadMatrix(result.matrix);
       $('imageUploadFeedback').textContent = t('creator.imageConverted', { width: size, height: size, mode: $('creatorColorSetting').checked ? t('creator.colorOn') : t('creator.colorOff') });
     } catch (error) { $('imageUploadFeedback').textContent = error.message || t('creator.imageError'); }
