@@ -59,7 +59,7 @@ export function createPuzzleCreator(options) {
   function applySize() {
     const width = Number($('creatorWidth').value);
     const height = Number($('creatorHeight').value);
-    if (!Number.isInteger(width) || !Number.isInteger(height) || width < 5 || width > 15 || height < 5 || height > 15) {
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width < 5 || width > 30 || height < 5 || height > 30) {
       setFeedback(t('creator.resizeReset'), 'error');
       return;
     }
@@ -131,5 +131,16 @@ export function createPuzzleCreator(options) {
     });
   }
 
-  return { render, bind };
+  function loadMatrix(nextMatrix) {
+    if (!Array.isArray(nextMatrix) || !nextMatrix.length || !Array.isArray(nextMatrix[0])) return false;
+    const height = Math.max(5, Math.min(30, nextMatrix.length));
+    const width = Math.max(5, Math.min(30, nextMatrix[0].length));
+    matrix = Array.from({ length: height }, (_, row) => Array.from({ length: width }, (_, column) => nextMatrix[row]?.[column] ? 1 : 0));
+    $('creatorWidth').value = String(width);
+    $('creatorHeight').value = String(height);
+    render();
+    return true;
+  }
+
+  return { render, bind, loadMatrix, getMatrix: () => matrix.map((row) => row.slice()) };
 }

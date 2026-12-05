@@ -130,6 +130,7 @@ export function createGameplay(options) {
     }
     const puzzle = current.puzzle;
     const matrix = current.matrix;
+    document.body.classList.toggle('color-mode-disabled', getSettings().colorEnabled === false);
     const height = matrix.length;
     const width = matrix[0].length;
     const clues = generateClues(matrix);
