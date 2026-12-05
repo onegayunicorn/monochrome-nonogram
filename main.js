@@ -297,26 +297,44 @@ function bindExtraSettings() {
 function bindImageCreator() {
   let image = null;
   let rotation = 0;
+  let previewUrl = '';
   const updateImagePreview = () => {
     const preview = $('imagePreview');
     preview.style.filter = $('creatorColorSetting').checked ? 'none' : 'grayscale(1)';
     preview.style.transform = `rotate(${rotation}deg)`;
   };
   $('creatorImageInput').addEventListener('change', async (event) => {
+    const file = event.target.files?.[0];
     image = null;
     rotation = 0;
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = '';
     const preview = $('imagePreview');
     preview.removeAttribute('src');
     preview.hidden = true;
     $('imageControls').hidden = true;
+    $('imageUploadFeedback').textContent = '';
+    if (!file) return;
     try {
-      image = await loadImageFile(event.target.files[0]);
-      preview.src = image.src;
+      image = await loadImageFile(file);
+      previewUrl = URL.createObjectURL(file);
+      preview.alt = file.name || t('creator.uploadedImageAlt');
+      preview.onload = () => {
+        preview.hidden = false;
+        updateImagePreview();
+      };
+      preview.onerror = () => {
+        preview.hidden = true;
+        $('imageUploadFeedback').textContent = t('creator.imagePreviewError');
+      };
+      preview.src = previewUrl;
       preview.hidden = false;
       $('imageControls').hidden = false;
       updateImagePreview();
       $('imageUploadFeedback').textContent = t('creator.imageReady');
     } catch (error) {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = '';
       event.target.value = '';
       $('imageUploadFeedback').textContent = error.message || t('creator.imageError');
     }

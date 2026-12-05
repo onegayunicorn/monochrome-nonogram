@@ -262,6 +262,8 @@
     "colorModeHelp": "Keep the source palette in the preview.",
     "convertImage": "Convert to puzzle",
     "imageReady": "Image ready. Choose a grid size and convert it locally.",
+    "uploadedImageAlt": "Uploaded image preview",
+    "imagePreviewError": "The image loaded but could not be displayed. Try another file.",
     "imageError": "This image could not be processed.",
     "chooseImage": "Choose an image first.",
     "imageConverted": "Converted to {width} × {height}. {mode} presentation is ready.",
