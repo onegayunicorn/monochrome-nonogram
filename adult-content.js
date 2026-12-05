@@ -1,5 +1,7 @@
 import { fromTemplate } from './offline-ai.js';
 
+const TEMPLATES = ['anatomy', 'lady', 'man', 'books', 'couple', 'cuffs', 'emblem', 'woman', 'person', 'bottle', 'bottle_top', 'muscle'];
+
 const ADULT_PUZZLES = [
   { id: 'adult-anatomy', titleKey: 'adult.anatomyTitle', descriptionKey: 'adult.anatomyDescription', theme: '18+ Collection', difficulty: 'Intermediate', template: 'anatomy' },
   { id: 'adult-lady', titleKey: 'adult.ladyTitle', descriptionKey: 'adult.ladyDescription', theme: '18+ Collection', difficulty: 'Easy', template: 'lady' },
@@ -8,6 +10,8 @@ const ADULT_PUZZLES = [
   { id: 'adult-couple', titleKey: 'adult.coupleTitle', descriptionKey: 'adult.coupleDescription', theme: '18+ Collection', difficulty: 'Advanced', template: 'couple' },
   { id: 'adult-cuffs', titleKey: 'adult.cuffsTitle', descriptionKey: 'adult.cuffsDescription', theme: '18+ Collection', difficulty: 'Easy', template: 'cuffs' },
   { id: 'adult-emblem', titleKey: 'adult.emblemTitle', descriptionKey: 'adult.emblemDescription', theme: '18+ Collection', difficulty: 'Intermediate', template: 'emblem' },
+  { id: 'adult-woman', titleKey: 'adult.womanTitle', descriptionKey: 'adult.womanDescription', theme: '18+ Collection', difficulty: 'Beginner', template: 'woman' },
+  { id: 'adult-person', titleKey: 'adult.personTitle', descriptionKey: 'adult.personDescription', theme: '18+ Collection', difficulty: 'Advanced', template: 'person' }
 ];
 
 export function createAdultContent(options) {
