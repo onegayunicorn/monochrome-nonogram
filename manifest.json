@@ -2,15 +2,21 @@
   "name": "Monochrome Nonogram",
   "short_name": "Nonogram",
   "description": "A quiet place to solve picture-logic puzzles.",
+  "id": "./",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#f7f6f2",
   "theme_color": "#171717",
+  "categories": ["games", "puzzles", "entertainment"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "app-icon.svg",
-      "sizes": "any",
+      "sizes": "192x192 512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }

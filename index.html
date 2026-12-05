@@ -2,9 +2,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f6f2">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="A quiet place to solve picture-logic puzzles.">
   <title>Monochrome Nonogram</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="app-icon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -203,16 +207,17 @@ one square at a time.</span></h1>
               </div>
               <button id="fiftyGridButton" class="text-button creator-size-preset" type="button" data-i18n="creator.use50">Use a 50 × 50 canvas</button>
               <div class="upload-tools">
-                <label class="button button-outline upload-button" for="creatorImageInput"><span data-i18n="creator.uploadPicture">Upload picture</span><input id="creatorImageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden=""></label>
+                <label class="button button-outline upload-button" for="creatorImageInput"><span data-i18n="creator.uploadPicture">Upload picture</span><input id="creatorImageInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden=""></label>
                 <button id="offlineAssistButton" class="text-button" type="button" data-i18n="creator.offlineAssistant">Use offline assistant</button>
               </div>
-              <p class="muted-copy upload-help" data-i18n="creator.uploadHelp">Choose a PNG, JPEG, or WebP. Your image is processed locally, then converted into a playable nonogram.</p>
+              <p class="muted-copy upload-help" data-i18n="creator.uploadHelp">Choose a PNG, JPEG, WebP, or SVG. Your image is processed locally, then converted into a playable nonogram.</p>
               <div id="imageControls" class="image-controls" hidden="">
                 <p class="field-title" data-i18n="creator.imageOptions">Image options</p>
                 <label class="field-label"><span data-i18n="creator.gridSize">Grid size</span><select id="imageGridSize"><option value="5">5 × 5</option><option value="10" selected="">10 × 10</option><option value="15">15 × 15</option><option value="20">20 × 20</option><option value="30">30 × 30</option><option value="50" data-i18n="creator.grid50">50 × 50</option></select></label>
                 <div class="image-transform-actions"><button id="rotateLeftButton" class="button button-outline" type="button" data-i18n="creator.rotateLeft">Rotate left</button><button id="rotateRightButton" class="button button-outline" type="button" data-i18n="creator.rotateRight">Rotate right</button></div>
                 <label class="field-label"><span data-i18n="creator.crop">Center crop</span><input id="imageCrop" type="range" min="0" max="35" value="0"></label>
                 <label class="field-label"><span data-i18n="creator.threshold">Threshold</span><input id="imageThreshold" type="range" min="20" max="235" value="128"></label>
+                <label class="setting-row compact-setting"><span><strong data-i18n="creator.invert">Invert image</strong><small data-i18n="creator.invertHelp">Useful for light marks on a dark background.</small></span><input id="imageInvert" type="checkbox"></label>
                 <label class="setting-row compact-setting"><span><strong data-i18n="creator.colorMode">Color preview</strong><small data-i18n="creator.colorModeHelp">Keep the source palette in the preview.</small></span><input id="creatorColorSetting" type="checkbox"></label>
                 <button id="convertImageButton" class="button button-outline" type="button" data-i18n="creator.convertImage">Convert to puzzle</button>
                 <p id="imageUploadFeedback" class="form-feedback" role="status" aria-live="polite"></p>
